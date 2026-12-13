@@ -212,4 +212,4 @@ Acesse `http://localhost:8080` no navegador.
 
 
 
-Este projeto está licenciado sob a licença **MIT** — sinta-se livre para estudar, adaptar e evoluir a arquitetura mediante atribuição de crédito.
+Este projeto está licenciado sob a **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** — você pode compartilhar e adaptar o código livremente mediante atribuição de crédito, vedado o uso para fins comerciais.
