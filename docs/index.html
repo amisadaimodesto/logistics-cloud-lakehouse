@@ -8,43 +8,157 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <style>
-    body { background-color: #060b14; color: #e2e8f0; font-family: 'Inter', system-ui, sans-serif; }
-    #canvas-container { position: relative; width: 100%; height: 540px; border-radius: 0.75rem; overflow: hidden; border: 1px solid #1e293b; background: radial-gradient(circle at center, #0f172a 0%, #04070d 100%); }
-    #tooltip { position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.94); border: 1px solid #38bdf8; padding: 10px 14px; border-radius: 8px; font-size: 12px; display: none; z-index: 20; box-shadow: 0 10px 25px rgba(0,0,0,0.6); max-width: 290px; }
-    .glass-card { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(10px); border: 1px solid rgba(51, 65, 85, 0.7); }
+    :root {
+      --bg-page: #060b14;
+      --text-main: #e2e8f0;
+      --text-heading: #ffffff;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --border-main: #1e293b;
+      --card-bg: rgba(15, 23, 42, 0.78);
+      --card-border: rgba(51, 65, 85, 0.7);
+      --subcard-bg: rgba(15, 23, 42, 0.85);
+      --input-bg: #0f172a;
+      --input-border: #334155;
+      --thead-bg: rgba(15, 23, 42, 0.95);
+      --row-hover: rgba(30, 41, 59, 0.55);
+      --canvas-bg: radial-gradient(circle at center, #0f172a 0%, #04070d 100%);
+      --overlay-bg: rgba(2, 6, 23, 0.82);
+      --tooltip-bg: rgba(15, 23, 42, 0.95);
+    }
+
+    html.light {
+      --bg-page: #f1f5f9;
+      --text-main: #1e293b;
+      --text-heading: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border-main: #cbd5e1;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-border: rgba(203, 213, 225, 0.9);
+      --subcard-bg: #f8fafc;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --thead-bg: #e2e8f0;
+      --row-hover: rgba(226, 232, 240, 0.65);
+      --canvas-bg: radial-gradient(circle at center, #ffffff 0%, #e2e8f0 100%);
+      --overlay-bg: rgba(255, 255, 255, 0.88);
+      --tooltip-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-heading { color: var(--text-heading); }
+    .theme-muted { color: var(--text-muted); }
+    .theme-subtle { color: var(--text-subtle); }
+    .theme-border { border-color: var(--border-main); }
+
+    #canvas-container {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid var(--border-main);
+      background: var(--canvas-bg);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    #tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--tooltip-bg);
+      color: var(--text-main);
+      border: 1px solid #0284c7;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: none;
+      z-index: 20;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      max-width: 290px;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .sub-card {
+      background: var(--subcard-bg);
+      border: 1px solid var(--border-main);
+    }
+
+    .theme-input {
+      background-color: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-main);
+    }
+
+    .theme-overlay {
+      background: var(--overlay-bg);
+      border: 1px solid var(--border-main);
+    }
+
+    .theme-thead {
+      background: var(--thead-bg);
+      color: var(--text-heading);
+      border-bottom: 1px solid var(--border-main);
+    }
+
+    .theme-row:hover {
+      background-color: var(--row-hover);
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #64748b; border-radius: 3px; }
   </style>
 </head>
 <body class="min-h-screen p-4 md:p-8">
   <div class="max-w-7xl mx-auto space-y-6">
     <!-- Cabeçalho -->
-    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-5">
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b theme-border pb-5">
       <div>
-        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-500">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           Arquitetura Medallion (Bronze • Silver • Gold) + Gemini 3.5 Flash-Lite
         </div>
-        <h1 class="text-2xl md:text-3xl font-bold text-white mt-1">Torre de Controle Logística — Malha Sul/Sudeste</h1>
-        <p class="text-sm text-slate-400 mt-1">Auditoria fiscal CT-e, SLA/OTIF, gargalos de doca WMS, backhaul geoespacial (50 km) e classificação IA de ocorrências.</p>
+        <h1 class="text-2xl md:text-3xl font-bold theme-heading mt-1">Torre de Controle Logística — Malha Sul/Sudeste</h1>
+        <p class="text-sm theme-muted mt-1">Auditoria fiscal CT-e, SLA/OTIF, gargalos de doca WMS, backhaul geoespacial (50 km) e classificação IA de ocorrências.</p>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
+
+      <div class="flex flex-wrap items-end gap-3">
         <div>
-          <label class="block text-[11px] uppercase text-slate-400 mb-1">Hub Origem</label>
-          <select id="filter-hub" class="bg-slate-900 border border-slate-700 text-sm rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-sky-500">
+          <label class="block text-[11px] uppercase theme-muted mb-1">Hub Origem</label>
+          <select id="filter-hub" class="theme-input text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-sky-500">
             <option value="ALL">Todos os Hubs (4)</option>
           </select>
         </div>
+
         <div>
-          <label class="block text-[11px] uppercase text-slate-400 mb-1">UF Destino</label>
-          <select id="filter-uf" class="bg-slate-900 border border-slate-700 text-sm rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-sky-500">
+          <label class="block text-[11px] uppercase theme-muted mb-1">UF Destino</label>
+          <select id="filter-uf" class="theme-input text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-sky-500">
             <option value="ALL">Todos Estados (SP/PR/SC)</option>
           </select>
         </div>
-        <div class="text-right pl-2">
-          <span class="block text-[11px] uppercase text-slate-500">Partição Gold</span>
-          <span id="partition-badge" class="text-xs font-mono text-sky-300 bg-sky-950/60 border border-sky-800/60 px-2.5 py-1 rounded">carregando...</span>
+
+        <button id="theme-toggle" type="button" title="Alternar tema Claro / Escuro"
+          class="theme-input hover:border-sky-500 text-sm font-medium rounded-lg px-3 py-2 flex items-center gap-2 transition-colors cursor-pointer">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label" class="text-xs">Light Mode</span>
+        </button>
+
+        <div class="text-right pl-1">
+          <span class="block text-[11px] uppercase theme-subtle">Partição Gold</span>
+          <span id="partition-badge" class="text-xs font-mono text-sky-500 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 rounded inline-block">carregando...</span>
         </div>
       </div>
     </header>
@@ -52,29 +166,29 @@
     <!-- Cards Executivos -->
     <section class="grid grid-cols-2 lg:grid-cols-5 gap-4">
       <div class="glass-card rounded-xl p-4">
-        <span class="text-xs text-slate-400">OTIF Global (SLA)</span>
-        <div id="kpi-otif" class="text-2xl font-bold text-emerald-400 mt-1">--%</div>
-        <span id="kpi-viagens" class="text-xs text-slate-500 mt-1 block">-- viagens monitoradas</span>
+        <span class="text-xs theme-muted">OTIF Global (SLA)</span>
+        <div id="kpi-otif" class="text-2xl font-bold text-emerald-500 mt-1">--%</div>
+        <span id="kpi-viagens" class="text-xs theme-subtle mt-1 block">-- viagens monitoradas</span>
       </div>
       <div class="glass-card rounded-xl p-4">
-        <span class="text-xs text-slate-400">Glosa Fiscal CT-e Evitada</span>
-        <div id="kpi-glosa" class="text-2xl font-bold text-amber-400 mt-1">R$ --</div>
-        <span id="kpi-divergentes" class="text-xs text-slate-500 mt-1 block">-- CT-es divergentes</span>
+        <span class="text-xs theme-muted">Glosa Fiscal CT-e Evitada</span>
+        <div id="kpi-glosa" class="text-2xl font-bold text-amber-500 mt-1">R$ --</div>
+        <span id="kpi-divergentes" class="text-xs theme-subtle mt-1 block">-- CT-es divergentes</span>
       </div>
       <div class="glass-card rounded-xl p-4">
-        <span class="text-xs text-slate-400">Receita Backhaul (50 km)</span>
-        <div id="kpi-backhaul" class="text-2xl font-bold text-sky-400 mt-1">R$ --</div>
-        <span id="kpi-matches" class="text-xs text-slate-500 mt-1 block">-- retornos casados</span>
+        <span class="text-xs theme-muted">Receita Backhaul (50 km)</span>
+        <div id="kpi-backhaul" class="text-2xl font-bold text-sky-500 mt-1">R$ --</div>
+        <span id="kpi-matches" class="text-xs theme-subtle mt-1 block">-- retornos casados</span>
       </div>
       <div class="glass-card rounded-xl p-4">
-        <span class="text-xs text-slate-400">Gargalos Doca (&gt;120 min)</span>
-        <div id="kpi-docas" class="text-2xl font-bold text-rose-400 mt-1">--</div>
-        <span id="kpi-dwell" class="text-xs text-slate-500 mt-1 block">Média: -- min</span>
+        <span class="text-xs theme-muted">Gargalos Doca (&gt;120 min)</span>
+        <div id="kpi-docas" class="text-2xl font-bold text-rose-500 mt-1">--</div>
+        <span id="kpi-dwell" class="text-xs theme-subtle mt-1 block">Média: -- min</span>
       </div>
       <div class="glass-card rounded-xl p-4 col-span-2 lg:col-span-1">
-        <span class="text-xs text-slate-400">Logística Reversa (IA)</span>
-        <div id="kpi-reversa" class="text-2xl font-bold text-purple-400 mt-1">--</div>
-        <span id="kpi-reversa-sub" class="text-xs text-slate-500 mt-1 block">Classificado via Gemini</span>
+        <span class="text-xs theme-muted">Logística Reversa (IA)</span>
+        <div id="kpi-reversa" class="text-2xl font-bold text-purple-500 mt-1">--</div>
+        <span id="kpi-reversa-sub" class="text-xs theme-subtle mt-1 block">Classificado via Gemini</span>
       </div>
     </section>
 
@@ -83,14 +197,14 @@
       <div class="lg:col-span-2 space-y-2">
         <div id="canvas-container">
           <div id="tooltip"></div>
-          <div class="absolute top-3 left-3 z-10 bg-slate-950/80 border border-slate-800 rounded-lg px-3 py-2 text-xs space-y-1.5">
-            <div class="font-semibold text-slate-200">Legenda Operacional 3D</div>
-            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-emerald-400 inline-block"></span> Hub CD (Altura = Dwell Time Doca)</div>
-            <div class="flex items-center gap-2"><span class="w-3 h-0.5 bg-sky-400 inline-block"></span> Corredor com Match Backhaul (50 km)</div>
-            <div class="flex items-center gap-2"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span> Divergência Fiscal CT-e / Glosa</div>
+          <div class="absolute top-3 left-3 z-10 theme-overlay rounded-lg px-3 py-2 text-xs space-y-1.5 backdrop-blur-md">
+            <div class="font-semibold theme-heading">Legenda Operacional 3D</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Hub CD (Altura = Dwell Time Doca)</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-0.5 bg-sky-500 inline-block"></span> Corredor com Match Backhaul (50 km)</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-0.5 bg-amber-500 inline-block"></span> Divergência Fiscal CT-e / Glosa</div>
             <div class="flex items-center gap-2"><span class="w-3 h-0.5 bg-rose-500 inline-block"></span> Atraso SLA / Logística Reversa IA</div>
           </div>
-          <div class="absolute bottom-3 right-3 z-10 text-[11px] text-slate-400 bg-slate-950/75 px-2.5 py-1 rounded border border-slate-800">
+          <div class="absolute bottom-3 right-3 z-10 text-[11px] theme-muted theme-overlay px-2.5 py-1 rounded backdrop-blur-md">
             Arraste para girar • Scroll para zoom • Passe o mouse nos pontos
           </div>
         </div>
@@ -99,8 +213,8 @@
       <!-- Resumo por Corredor -->
       <div class="glass-card rounded-xl p-5 flex flex-col justify-between">
         <div>
-          <h2 class="text-base font-semibold text-white">Performance por Corredor (Data Mart Gold)</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Margem líquida, OTIF e captura de retorno vazio</p>
+          <h2 class="text-base font-semibold theme-heading">Performance por Corredor (Data Mart Gold)</h2>
+          <p class="text-xs theme-muted mt-0.5">Margem líquida, OTIF e captura de retorno vazio</p>
           <div id="corridor-list" class="mt-4 space-y-3 max-h-[430px] overflow-y-auto pr-1"></div>
         </div>
       </div>
@@ -110,14 +224,14 @@
     <section class="glass-card rounded-xl p-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
         <div>
-          <h2 class="text-base font-semibold text-white">Fato Torre de Controle — Auditoria por Viagem</h2>
-          <p class="text-xs text-slate-400">Cruzamento determinístico (CT-e + WMS + GPS) enriquecido com classificação semântica Gemini</p>
+          <h2 class="text-base font-semibold theme-heading">Fato Torre de Controle — Auditoria por Viagem</h2>
+          <p class="text-xs theme-muted">Cruzamento determinístico (CT-e + WMS + GPS) enriquecido com classificação semântica Gemini</p>
         </div>
-        <span id="table-count" class="text-xs text-slate-400 font-mono">Exibindo 0 registros</span>
+        <span id="table-count" class="text-xs theme-muted font-mono">Exibindo 0 registros</span>
       </div>
       <div class="overflow-x-auto max-h-96">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-900/90 text-slate-300 uppercase border-b border-slate-800 sticky top-0">
+          <thead class="theme-thead uppercase sticky top-0">
             <tr>
               <th class="py-3 px-3">Viagem</th>
               <th class="py-3 px-3">Hub &rarr; Destino</th>
@@ -128,7 +242,7 @@
               <th class="py-3 px-3">Causa Raiz (Gemini IA)</th>
             </tr>
           </thead>
-          <tbody id="trips-tbody" class="divide-y divide-slate-800/70"></tbody>
+          <tbody id="trips-tbody" class="divide-y theme-border"></tbody>
         </table>
       </div>
     </section>
@@ -167,10 +281,14 @@
     };
 
     let rawData = null;
+    let isLightMode = localStorage.getItem("lakehouse-theme") === "light";
     let scene, camera, renderer, controls, raycaster, mouse;
     let interactiveObjects = [];
     let animatedParticles = [];
     let dynamicGroup = null;
+    let gridHelper = null;
+    let mapMesh = null;
+    let coastLine = null;
 
     function latLonToXZ(lat, lon) {
       const centerLat = -24.5;
@@ -182,10 +300,55 @@
       };
     }
 
+    function applyTheme(light) {
+      isLightMode = light;
+      const html = document.documentElement;
+      const icon = document.getElementById("theme-icon");
+      const label = document.getElementById("theme-label");
+
+      if (light) {
+        html.classList.add("light");
+        icon.textContent = "🌙";
+        label.textContent = "Dark Mode";
+        localStorage.setItem("lakehouse-theme", "light");
+      } else {
+        html.classList.remove("light");
+        icon.textContent = "☀️";
+        label.textContent = "Light Mode";
+        localStorage.setItem("lakehouse-theme", "dark");
+      }
+
+      if (scene) {
+        scene.fog.color.setHex(light ? 0xe2e8f0 : 0x060b14);
+        if (gridHelper) {
+          scene.remove(gridHelper);
+        }
+        gridHelper = new THREE.GridHelper(
+          44,
+          22,
+          light ? 0x94a3b8 : 0x1e293b,
+          light ? 0xcbd5e1 : 0x0f172a
+        );
+        scene.add(gridHelper);
+
+        if (mapMesh) {
+          mapMesh.material.color.setHex(light ? 0xcbd5e1 : 0x0f172a);
+          mapMesh.material.opacity = light ? 0.65 : 0.75;
+        }
+        if (coastLine) {
+          coastLine.material.color.setHex(light ? 0x0284c7 : 0x1e3a5f);
+        }
+      }
+
+      if (rawData) {
+        renderDashboard();
+      }
+    }
+
     function init3D() {
       const container = document.getElementById("canvas-container");
       scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x060b14, 0.016);
+      scene.fog = new THREE.FogExp2(isLightMode ? 0xe2e8f0 : 0x060b14, 0.015);
 
       camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 200);
       camera.position.set(0, 22, 26);
@@ -202,13 +365,18 @@
       controls.minDistance = 10;
       controls.maxDistance = 55;
 
-      scene.add(new THREE.AmbientLight(0x94a3b8, 0.9));
-      const dirLight = new THREE.DirectionalLight(0x38bdf8, 1.2);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+      const dirLight = new THREE.DirectionalLight(0x38bdf8, 1.1);
       dirLight.position.set(15, 30, 20);
       scene.add(dirLight);
 
-      const grid = new THREE.GridHelper(44, 22, 0x1e293b, 0x0f172a);
-      scene.add(grid);
+      gridHelper = new THREE.GridHelper(
+        44,
+        22,
+        isLightMode ? 0x94a3b8 : 0x1e293b,
+        isLightMode ? 0xcbd5e1 : 0x0f172a
+      );
+      scene.add(gridHelper);
 
       const coastPoints = [
         latLonToXZ(-22.5, -44.8), latLonToXZ(-23.9, -46.3), latLonToXZ(-25.5, -48.5),
@@ -220,12 +388,24 @@
       coastPoints.forEach((p, idx) => idx === 0 ? shape.moveTo(p.x, -p.z) : shape.lineTo(p.x, -p.z));
       const geoMap = new THREE.ShapeGeometry(shape);
       geoMap.rotateX(-Math.PI / 2);
-      const mapMesh = new THREE.Mesh(geoMap, new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.75, side: THREE.DoubleSide }));
+      mapMesh = new THREE.Mesh(
+        geoMap,
+        new THREE.MeshBasicMaterial({
+          color: isLightMode ? 0xcbd5e1 : 0x0f172a,
+          transparent: true,
+          opacity: isLightMode ? 0.65 : 0.75,
+          side: THREE.DoubleSide
+        })
+      );
       mapMesh.position.y = 0.02;
       scene.add(mapMesh);
 
       const lineGeo = new THREE.BufferGeometry().setFromPoints(coastPoints.map(p => new THREE.Vector3(p.x, 0.05, p.z)));
-      scene.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x1e3a5f })));
+      coastLine = new THREE.Line(
+        lineGeo,
+        new THREE.LineBasicMaterial({ color: isLightMode ? 0x0284c7 : 0x1e3a5f })
+      );
+      scene.add(coastLine);
 
       dynamicGroup = new THREE.Group();
       scene.add(dynamicGroup);
@@ -286,24 +466,30 @@
         const pos = latLonToXZ(info.lat, info.lon);
         const height = Math.max(1.4, (avgDwell / 160) * 4.5);
         const isCritical = avgDwell > 120;
-        const color = isCritical ? 0xf43f5e : 0x10b981;
+        const color = isCritical ? 0xe11d48 : 0x059669;
 
         const towerGeo = new THREE.CylinderGeometry(0.42, 0.55, height, 16);
-        const towerMat = new THREE.MeshPhongMaterial({ color, emissive: color, emissiveIntensity: 0.35, transparent: true, opacity: 0.9 });
+        const towerMat = new THREE.MeshPhongMaterial({
+          color,
+          emissive: color,
+          emissiveIntensity: isLightMode ? 0.18 : 0.35,
+          transparent: true,
+          opacity: 0.92
+        });
         const tower = new THREE.Mesh(towerGeo, towerMat);
         tower.position.set(pos.x, height / 2, pos.z);
         tower.userData.html = `
-          <div class="font-bold text-sky-300 mb-1">${hubId} — ${info.name}</div>
-          <div>Viagens: <b>${st.count}</b> | Dwell Médio: <b class="${isCritical ? 'text-rose-400' : 'text-emerald-400'}">${avgDwell.toFixed(1)} min</b></div>
-          <div>Glosa Evitada: <b class="text-amber-300">R$ ${st.glosa.toFixed(2)}</b></div>
-          <div>Backhaul Capturável: <b class="text-sky-300">R$ ${st.backhaul.toFixed(2)}</b></div>
+          <div class="font-bold text-sky-500 mb-1">${hubId} — ${info.name}</div>
+          <div>Viagens: <b>${st.count}</b> | Dwell Médio: <b class="${isCritical ? 'text-rose-500' : 'text-emerald-500'}">${avgDwell.toFixed(1)} min</b></div>
+          <div>Glosa Evitada: <b class="text-amber-500">R$ ${st.glosa.toFixed(2)}</b></div>
+          <div>Backhaul Capturável: <b class="text-sky-500">R$ ${st.backhaul.toFixed(2)}</b></div>
         `;
         dynamicGroup.add(tower);
         interactiveObjects.push(tower);
 
         const ringGeo = new THREE.RingGeometry(0.65, 0.95, 24);
         ringGeo.rotateX(-Math.PI / 2);
-        const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.6 }));
+        const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.65 }));
         ring.position.set(pos.x, 0.08, pos.z);
         dynamicGroup.add(ring);
       });
@@ -332,11 +518,11 @@
         const hasGlosa = Number(v.glosa_valor || 0) > 0;
         const hasBackhaul = Number(v.backhaul_receita_potencial || 0) > 0;
 
-        let arcColor = 0x334155;
-        let opacity = 0.45;
-        if (isLate) { arcColor = 0xf43f5e; opacity = 0.85; }
-        else if (hasGlosa) { arcColor = 0xf59e0b; opacity = 0.8; }
-        else if (hasBackhaul) { arcColor = 0x38bdf8; opacity = 0.75; }
+        let arcColor = isLightMode ? 0x64748b : 0x334155;
+        let opacity = isLightMode ? 0.55 : 0.45;
+        if (isLate) { arcColor = 0xe11d48; opacity = 0.88; }
+        else if (hasGlosa) { arcColor = 0xd97706; opacity = 0.85; }
+        else if (hasBackhaul) { arcColor = 0x0284c7; opacity = 0.82; }
 
         const arcLine = new THREE.Line(arcGeo, new THREE.LineBasicMaterial({ color: arcColor, transparent: true, opacity }));
         dynamicGroup.add(arcLine);
@@ -346,11 +532,11 @@
         dot.position.copy(p2);
         const hasOcc = v.categoria_ocorrencia && v.categoria_ocorrencia !== "SEM_OCORRENCIA";
         dot.userData.html = `
-          <div class="font-bold text-white">${v.trip_id} (${v.hub_id} &rarr; ${v.destino_cidade}/${v.destino_uf})</div>
-          <div>OTIF: <b class="${v.otif_atingido ? 'text-emerald-400' : 'text-rose-400'}">${v.otif_atingido ? 'ON_TIME' : 'ATRASADO (' + v.atraso_sla_min + 'm)'}</b> | Doca: <b>${v.dwell_time_total_min} min</b></div>
+          <div class="font-bold theme-heading">${v.trip_id} (${v.hub_id} &rarr; ${v.destino_cidade}/${v.destino_uf})</div>
+          <div>OTIF: <b class="${v.otif_atingido ? 'text-emerald-500' : 'text-rose-500'}">${v.otif_atingido ? 'ON_TIME' : 'ATRASADO (' + v.atraso_sla_min + 'm)'}</b> | Doca: <b>${v.dwell_time_total_min} min</b></div>
           <div>Glosa CT-e: <b>R$ ${Number(v.glosa_valor || 0).toFixed(2)}</b> (${v.status_auditoria})</div>
           <div>Backhaul: <b>R$ ${Number(v.backhaul_receita_potencial || 0).toFixed(2)}</b> ${v.backhaul_dist_km ? '(' + v.backhaul_dist_km + ' km)' : ''}</div>
-          ${hasOcc ? `<div class="mt-1 text-purple-300">IA Gemini: ${v.categoria_ocorrencia} (${v.responsavel_ocorrencia})</div>` : ''}
+          ${hasOcc ? `<div class="mt-1 text-purple-500 font-medium">IA Gemini: ${v.categoria_ocorrencia} (${v.responsavel_ocorrencia})</div>` : ''}
         `;
         dynamicGroup.add(dot);
         interactiveObjects.push(dot);
@@ -358,7 +544,7 @@
         if (hasBackhaul || isLate) {
           const part = new THREE.Mesh(
             new THREE.SphereGeometry(0.14, 8, 8),
-            new THREE.MeshBasicMaterial({ color: isLate ? 0xfda4af : 0x7dd3fc })
+            new THREE.MeshBasicMaterial({ color: isLate ? 0xf43f5e : 0x0ea5e9 })
           );
           dynamicGroup.add(part);
           animatedParticles.push({ mesh: part, curve, t: (idx * 0.17) % 1, speed: 0.004 + (idx % 4) * 0.001 });
@@ -414,16 +600,16 @@
       );
       const corridorList = document.getElementById("corridor-list");
       corridorList.innerHTML = martFiltered.map(m => `
-        <div class="bg-slate-900/80 border border-slate-800 rounded-lg p-3">
+        <div class="sub-card rounded-lg p-3">
           <div class="flex justify-between items-center">
-            <span class="font-semibold text-sky-300 text-xs">${m.hub_id} &rarr; ${m.destino_uf}</span>
-            <span class="text-xs font-mono px-2 py-0.5 rounded ${m.pct_otif >= 75 ? 'bg-emerald-950 text-emerald-400' : 'bg-rose-950 text-rose-400'}">OTIF ${m.pct_otif}%</span>
+            <span class="font-semibold text-sky-500 text-xs">${m.hub_id} &rarr; ${m.destino_uf}</span>
+            <span class="text-xs font-mono px-2 py-0.5 rounded ${m.pct_otif >= 75 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'}">OTIF ${m.pct_otif}%</span>
           </div>
-          <div class="grid grid-cols-2 gap-2 mt-2 text-[11px] text-slate-400">
-            <div>Viagens: <strong class="text-slate-200">${m.total_viagens}</strong></div>
-            <div>Gargalos Doca: <strong class="text-rose-300">${m.qtd_gargalos_doca}</strong></div>
-            <div>Backhaul: <strong class="text-sky-300">R$ ${Number(m.receita_backhaul_capturavel).toLocaleString("pt-BR", { minimumFractionDigits: 0 })}</strong></div>
-            <div>Margem: <strong class="text-emerald-300">R$ ${Number(m.margem_total_corredor).toLocaleString("pt-BR", { minimumFractionDigits: 0 })}</strong></div>
+          <div class="grid grid-cols-2 gap-2 mt-2 text-[11px] theme-muted">
+            <div>Viagens: <strong class="theme-heading">${m.total_viagens}</strong></div>
+            <div>Gargalos Doca: <strong class="text-rose-500">${m.qtd_gargalos_doca}</strong></div>
+            <div>Backhaul: <strong class="text-sky-500">R$ ${Number(m.receita_backhaul_capturavel).toLocaleString("pt-BR", { minimumFractionDigits: 0 })}</strong></div>
+            <div>Margem: <strong class="text-emerald-500">R$ ${Number(m.margem_total_corredor).toLocaleString("pt-BR", { minimumFractionDigits: 0 })}</strong></div>
           </div>
         </div>
       `).join("");
@@ -434,27 +620,27 @@
         const hasOcc = v.categoria_ocorrencia && v.categoria_ocorrencia !== "SEM_OCORRENCIA";
         const isDwellHigh = Number(v.dwell_time_total_min || 0) > 120;
         return `
-        <tr class="hover:bg-slate-900/60 transition-colors">
-          <td class="py-2.5 px-3 font-mono text-slate-200">${v.trip_id}</td>
-          <td class="py-2.5 px-3">${v.hub_id} &rarr; <span class="font-semibold text-sky-300">${v.destino_cidade}/${v.destino_uf}</span></td>
+        <tr class="theme-row transition-colors">
+          <td class="py-2.5 px-3 font-mono theme-heading">${v.trip_id}</td>
+          <td class="py-2.5 px-3">${v.hub_id} &rarr; <span class="font-semibold text-sky-500">${v.destino_cidade}/${v.destino_uf}</span></td>
           <td class="py-2.5 px-3">
-            <span class="px-2 py-0.5 rounded text-[11px] font-medium ${v.otif_atingido ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/50' : 'bg-rose-950 text-rose-400 border border-rose-800/50'}">
+            <span class="px-2 py-0.5 rounded text-[11px] font-medium ${v.otif_atingido ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-500 border border-rose-500/30'}">
               ${v.otif_atingido ? 'ON_TIME' : `ATRASO +${v.atraso_sla_min}m`}
             </span>
           </td>
-          <td class="py-2.5 px-3 ${isDwellHigh ? 'text-rose-400 font-semibold' : 'text-slate-300'}" title="Fila: ${v.tempo_fila_min}m | Doca: ${v.tempo_operacao_doca_min}m">
-            ${v.dwell_time_total_min} min <span class="text-[10px] text-slate-500">(${v.tipo_carga === 'PALETIZADA' ? 'PAL' : 'BAT'})</span>
+          <td class="py-2.5 px-3 ${isDwellHigh ? 'text-rose-500 font-semibold' : ''}" title="Fila: ${v.tempo_fila_min}m | Doca: ${v.tempo_operacao_doca_min}m">
+            ${v.dwell_time_total_min} min <span class="text-[10px] theme-subtle">(${v.tipo_carga === 'PALETIZADA' ? 'PAL' : 'BAT'})</span>
           </td>
-          <td class="py-2.5 px-3 ${Number(v.glosa_valor) > 0 ? 'text-amber-400 font-semibold' : 'text-slate-500'}">
+          <td class="py-2.5 px-3 ${Number(v.glosa_valor) > 0 ? 'text-amber-500 font-semibold' : 'theme-subtle'}">
             R$ ${Number(v.glosa_valor || 0).toFixed(2)}
           </td>
-          <td class="py-2.5 px-3 ${Number(v.backhaul_receita_potencial) > 0 ? 'text-sky-400 font-semibold' : 'text-slate-500'}">
+          <td class="py-2.5 px-3 ${Number(v.backhaul_receita_potencial) > 0 ? 'text-sky-500 font-semibold' : 'theme-subtle'}">
             R$ ${Number(v.backhaul_receita_potencial || 0).toFixed(2)}
           </td>
           <td class="py-2.5 px-3">
             ${hasOcc
-              ? `<span class="text-purple-300 font-medium">${v.categoria_ocorrencia}</span> <span class="text-slate-500">(${v.responsavel_ocorrencia})</span>`
-              : `<span class="text-slate-600">—</span>`}
+              ? `<span class="text-purple-500 font-medium">${v.categoria_ocorrencia}</span> <span class="theme-subtle">(${v.responsavel_ocorrencia})</span>`
+              : `<span class="theme-subtle">—</span>`}
           </td>
         </tr>
       `}).join("");
@@ -463,7 +649,13 @@
     }
 
     async function bootstrap() {
+      applyTheme(isLightMode);
       init3D();
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        applyTheme(!isLightMode);
+      });
+
       const res = await fetch("./data.json");
       rawData = await res.json();
       document.getElementById("partition-badge").textContent = `dt=${rawData.partition_dt}`;
