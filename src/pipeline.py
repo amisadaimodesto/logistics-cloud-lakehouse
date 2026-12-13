@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from src.ingestion.generate_bronze_data import run_ingestion
 from src.processing.silver_core import process_silver
 from src.processing.silver_llm_occurrences import process_occurrences
-from src.warehouse.build_gold import build_gold_layer
+from src.warehouse.build_gold import build_gold_layer, export_frontend_json
 from src.warehouse.sync_bigquery import sync_gold_to_bigquery
 
 
@@ -23,6 +23,7 @@ def main():
 
     print("\n[4/5] Modelagem Camada Gold (Star Schema & Data Mart Executivo via DuckDB)...")
     build_gold_layer(dt_str=dt_str)
+    export_frontend_json(dt_str=dt_str)
 
     print("\n[5/5] Preparação / Sincronização Google BigQuery Free Tier...")
     sync_gold_to_bigquery(dt_str=dt_str)

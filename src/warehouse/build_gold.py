@@ -123,3 +123,50 @@ def build_gold_layer(dt_str: str = None):
 
 if __name__ == "__main__":
     build_gold_layer()
+
+
+def export_frontend_json(dt_str: str = None):
+    import json
+    import os
+    from datetime import datetime, timezone
+    import duckdb
+    import polars as pl
+    from src.config import get_s3_client
+
+    if not dt_str:
+        dt_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    s3 = get_s3_client()
+    os.makedirs("docs", exist_ok=True)
+    tmp_fact = f"/tmp/fact_viagens_{dt_str}.parquet"
+    tmp_mart = f"/tmp/kpis_resumo_{dt_str}.parquet"
+    s3.download_file("gold", f"fact_torre_controle/dt={dt_str}/fact_viagens.parquet", tmp_fact)
+    s3.download_file("gold", f"mart_kpis_executivos/dt={dt_str}/kpis_resumo.parquet", tmp_mart)
+
+    con = duckdb.connect()
+    mart_rows = pl.from_arrow(con.sql(f"SELECT * FROM read_parquet('{tmp_mart}')").to_arrow_table()).to_dicts()
+    fact_rows = pl.from_arrow(con.sql(f"SELECT * FROM read_parquet('{tmp_fact}')").to_arrow_table()).to_dicts()
+
+    def clean_records(rows):
+        cleaned = []
+        for r in rows:
+            item = {}
+            for k, v in r.items():
+                if hasattr(v, "isoformat"):
+                    v = v.isoformat()
+                elif type(v).__name__ == "Decimal":
+                    v = float(v)
+                item[k] = v
+            cleaned.append(item)
+        return cleaned
+
+    payload = {
+        "partition_dt": dt_str,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "mart_kpis": clean_records(mart_rows),
+        "viagens": clean_records(fact_rows),
+    }
+
+    with open("docs/data.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"[GitHub Pages] Snapshot Gold exportado para docs/data.json ({len(fact_rows)} viagens)")
