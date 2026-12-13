@@ -1,6 +1,6 @@
 {
   "partition_dt": "2026-12-13",
-  "generated_at": "2026-12-13T18:21:42.090613+00:00",
+  "generated_at": "2026-12-13T18:58:55.762515+00:00",
   "mart_kpis": [
     {
       "hub_id": "CD-SOR-03",
@@ -146,7 +146,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 2.15,
       "backhaul_receita_potencial": 1936.56,
-      "margem_operacional_estimada": 3298.19
+      "margem_operacional_estimada": 3298.19,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1608,
+      "risco_sla_pct": 4.6,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260002",
@@ -180,7 +185,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 4.24,
       "backhaul_receita_potencial": 1936.56,
-      "margem_operacional_estimada": 3022.44
+      "margem_operacional_estimada": 3022.44,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1608,
+      "risco_sla_pct": 78.3,
+      "nivel_risco_sla": "ALTO"
     },
     {
       "trip_id": "TRP20260003",
@@ -214,7 +224,12 @@
       "backhaul_destino_hub": "CD-SOR-03",
       "backhaul_dist_km": 5.56,
       "backhaul_receita_potencial": 1888.33,
-      "margem_operacional_estimada": 3307.74
+      "margem_operacional_estimada": 3307.74,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1225,
+      "risco_sla_pct": 93.5,
+      "nivel_risco_sla": "ALTO"
     },
     {
       "trip_id": "TRP20260004",
@@ -248,7 +263,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 3.15,
       "backhaul_receita_potencial": 1936.56,
-      "margem_operacional_estimada": 4146.15
+      "margem_operacional_estimada": 4146.15,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1608,
+      "risco_sla_pct": 87.6,
+      "nivel_risco_sla": "ALTO"
     },
     {
       "trip_id": "TRP20260005",
@@ -282,7 +302,12 @@
       "backhaul_destino_hub": "CD-CPS-02",
       "backhaul_dist_km": 4.57,
       "backhaul_receita_potencial": 4190.62,
-      "margem_operacional_estimada": 7372.78
+      "margem_operacional_estimada": 7372.78,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 51.1,
+      "nivel_risco_sla": "MEDIO"
     },
     {
       "trip_id": "TRP20260006",
@@ -316,7 +341,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 1.17,
       "backhaul_receita_potencial": 1936.56,
-      "margem_operacional_estimada": 3498.59
+      "margem_operacional_estimada": 3498.59,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1608,
+      "risco_sla_pct": 9.8,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260007",
@@ -350,7 +380,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 3.99,
       "backhaul_receita_potencial": 3515.59,
-      "margem_operacional_estimada": 6310.27
+      "margem_operacional_estimada": 6310.27,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 15.4,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260008",
@@ -384,7 +419,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 6.25,
       "backhaul_receita_potencial": 3515.59,
-      "margem_operacional_estimada": 4668.87
+      "margem_operacional_estimada": 4668.87,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 99.0,
+      "nivel_risco_sla": "ALTO"
     },
     {
       "trip_id": "TRP20260009",
@@ -418,7 +458,12 @@
       "backhaul_destino_hub": null,
       "backhaul_dist_km": 0.0,
       "backhaul_receita_potencial": 0.0,
-      "margem_operacional_estimada": 2054.05
+      "margem_operacional_estimada": 2054.05,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1608,
+      "risco_sla_pct": 6.5,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260010",
@@ -452,7 +497,12 @@
       "backhaul_destino_hub": "CD-CWB-04",
       "backhaul_dist_km": 10.12,
       "backhaul_receita_potencial": 2115.03,
-      "margem_operacional_estimada": 4436.73
+      "margem_operacional_estimada": 4436.73,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1327,
+      "risco_sla_pct": 56.2,
+      "nivel_risco_sla": "MEDIO"
     },
     {
       "trip_id": "TRP20260011",
@@ -486,7 +536,12 @@
       "backhaul_destino_hub": "CD-CPS-02",
       "backhaul_dist_km": 4.14,
       "backhaul_receita_potencial": 4190.62,
-      "margem_operacional_estimada": 5417.52
+      "margem_operacional_estimada": 5417.52,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 30.3,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260012",
@@ -520,7 +575,12 @@
       "backhaul_destino_hub": "CD-SOR-03",
       "backhaul_dist_km": 5.83,
       "backhaul_receita_potencial": 1888.33,
-      "margem_operacional_estimada": 4546.47
+      "margem_operacional_estimada": 4546.47,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1225,
+      "risco_sla_pct": 17.3,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260013",
@@ -554,7 +614,12 @@
       "backhaul_destino_hub": "CD-SOR-03",
       "backhaul_dist_km": 6.09,
       "backhaul_receita_potencial": 1888.33,
-      "margem_operacional_estimada": 3786.67
+      "margem_operacional_estimada": 3786.67,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1225,
+      "risco_sla_pct": 99.0,
+      "nivel_risco_sla": "ALTO"
     },
     {
       "trip_id": "TRP20260014",
@@ -588,7 +653,12 @@
       "backhaul_destino_hub": null,
       "backhaul_dist_km": 0.0,
       "backhaul_receita_potencial": 0.0,
-      "margem_operacional_estimada": 2368.19
+      "margem_operacional_estimada": 2368.19,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1608,
+      "risco_sla_pct": 5.6,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260015",
@@ -622,7 +692,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 2.37,
       "backhaul_receita_potencial": 1936.56,
-      "margem_operacional_estimada": 4615.18
+      "margem_operacional_estimada": 4615.18,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1608,
+      "risco_sla_pct": 5.4,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260016",
@@ -656,7 +731,12 @@
       "backhaul_destino_hub": null,
       "backhaul_dist_km": 0.0,
       "backhaul_receita_potencial": 0.0,
-      "margem_operacional_estimada": 959.11
+      "margem_operacional_estimada": 959.11,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1225,
+      "risco_sla_pct": 7.9,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260017",
@@ -690,7 +770,12 @@
       "backhaul_destino_hub": "CD-CPS-02",
       "backhaul_dist_km": 5.77,
       "backhaul_receita_potencial": 4109.72,
-      "margem_operacional_estimada": 5933.16
+      "margem_operacional_estimada": 5933.16,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.0986,
+      "risco_sla_pct": 14.5,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260018",
@@ -724,7 +809,12 @@
       "backhaul_destino_hub": "CD-CPS-02",
       "backhaul_dist_km": 4.05,
       "backhaul_receita_potencial": 4109.72,
-      "margem_operacional_estimada": 5773.57
+      "margem_operacional_estimada": 5773.57,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.0986,
+      "risco_sla_pct": 99.0,
+      "nivel_risco_sla": "ALTO"
     },
     {
       "trip_id": "TRP20260019",
@@ -758,7 +848,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 2.85,
       "backhaul_receita_potencial": 1936.56,
-      "margem_operacional_estimada": 3167.72
+      "margem_operacional_estimada": 3167.72,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1608,
+      "risco_sla_pct": 3.0,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260020",
@@ -792,7 +887,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 4.03,
       "backhaul_receita_potencial": 3515.59,
-      "margem_operacional_estimada": 5304.43
+      "margem_operacional_estimada": 5304.43,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 99.0,
+      "nivel_risco_sla": "ALTO"
     },
     {
       "trip_id": "TRP20260021",
@@ -826,7 +926,12 @@
       "backhaul_destino_hub": null,
       "backhaul_dist_km": 0.0,
       "backhaul_receita_potencial": 0.0,
-      "margem_operacional_estimada": 546.3
+      "margem_operacional_estimada": 546.3,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1327,
+      "risco_sla_pct": 63.9,
+      "nivel_risco_sla": "MEDIO"
     },
     {
       "trip_id": "TRP20260022",
@@ -860,7 +965,12 @@
       "backhaul_destino_hub": null,
       "backhaul_dist_km": 0.0,
       "backhaul_receita_potencial": 0.0,
-      "margem_operacional_estimada": 1918.69
+      "margem_operacional_estimada": 1918.69,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1225,
+      "risco_sla_pct": 99.0,
+      "nivel_risco_sla": "ALTO"
     },
     {
       "trip_id": "TRP20260023",
@@ -894,7 +1004,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 2.76,
       "backhaul_receita_potencial": 3515.59,
-      "margem_operacional_estimada": 4518.82
+      "margem_operacional_estimada": 4518.82,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 52.6,
+      "nivel_risco_sla": "MEDIO"
     },
     {
       "trip_id": "TRP20260024",
@@ -928,7 +1043,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 3.47,
       "backhaul_receita_potencial": 3515.59,
-      "margem_operacional_estimada": 6023.93
+      "margem_operacional_estimada": 6023.93,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 20.8,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260025",
@@ -962,7 +1082,12 @@
       "backhaul_destino_hub": "CD-CWB-04",
       "backhaul_dist_km": 6.78,
       "backhaul_receita_potencial": 2115.03,
-      "margem_operacional_estimada": 4492.03
+      "margem_operacional_estimada": 4492.03,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1327,
+      "risco_sla_pct": 37.0,
+      "nivel_risco_sla": "MEDIO"
     },
     {
       "trip_id": "TRP20260026",
@@ -996,7 +1121,12 @@
       "backhaul_destino_hub": "CD-CWB-04",
       "backhaul_dist_km": 8.58,
       "backhaul_receita_potencial": 2115.03,
-      "margem_operacional_estimada": 3921.26
+      "margem_operacional_estimada": 3921.26,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1327,
+      "risco_sla_pct": 38.8,
+      "nivel_risco_sla": "MEDIO"
     },
     {
       "trip_id": "TRP20260027",
@@ -1030,7 +1160,12 @@
       "backhaul_destino_hub": "CD-CWB-04",
       "backhaul_dist_km": 7.86,
       "backhaul_receita_potencial": 2115.03,
-      "margem_operacional_estimada": 3465.72
+      "margem_operacional_estimada": 3465.72,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1327,
+      "risco_sla_pct": 13.0,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260028",
@@ -1064,7 +1199,12 @@
       "backhaul_destino_hub": "CD-SOR-03",
       "backhaul_dist_km": 6.47,
       "backhaul_receita_potencial": 1888.33,
-      "margem_operacional_estimada": 3096.44
+      "margem_operacional_estimada": 3096.44,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1225,
+      "risco_sla_pct": 4.0,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260029",
@@ -1098,7 +1238,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 5.86,
       "backhaul_receita_potencial": 3515.59,
-      "margem_operacional_estimada": 6568.12
+      "margem_operacional_estimada": 6568.12,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 3.0,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260030",
@@ -1132,7 +1277,12 @@
       "backhaul_destino_hub": "CD-CPS-02",
       "backhaul_dist_km": 4.37,
       "backhaul_receita_potencial": 4190.62,
-      "margem_operacional_estimada": 5303.78
+      "margem_operacional_estimada": 5303.78,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 35.6,
+      "nivel_risco_sla": "MEDIO"
     },
     {
       "trip_id": "TRP20260031",
@@ -1166,7 +1316,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 3.24,
       "backhaul_receita_potencial": 3515.59,
-      "margem_operacional_estimada": 4247.8
+      "margem_operacional_estimada": 4247.8,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 99.0,
+      "nivel_risco_sla": "ALTO"
     },
     {
       "trip_id": "TRP20260032",
@@ -1200,7 +1355,12 @@
       "backhaul_destino_hub": "CD-CPS-02",
       "backhaul_dist_km": 6.78,
       "backhaul_receita_potencial": 4109.72,
-      "margem_operacional_estimada": 4924.56
+      "margem_operacional_estimada": 4924.56,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.0986,
+      "risco_sla_pct": 8.9,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260033",
@@ -1234,7 +1394,12 @@
       "backhaul_destino_hub": null,
       "backhaul_dist_km": 0.0,
       "backhaul_receita_potencial": 0.0,
-      "margem_operacional_estimada": 817.84
+      "margem_operacional_estimada": 817.84,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 4.6,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260034",
@@ -1268,7 +1433,12 @@
       "backhaul_destino_hub": null,
       "backhaul_dist_km": 0.0,
       "backhaul_receita_potencial": 0.0,
-      "margem_operacional_estimada": 1250.14
+      "margem_operacional_estimada": 1250.14,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1327,
+      "risco_sla_pct": 99.0,
+      "nivel_risco_sla": "ALTO"
     },
     {
       "trip_id": "TRP20260035",
@@ -1302,7 +1472,12 @@
       "backhaul_destino_hub": null,
       "backhaul_dist_km": 0.0,
       "backhaul_receita_potencial": 0.0,
-      "margem_operacional_estimada": 1796.91
+      "margem_operacional_estimada": 1796.91,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1608,
+      "risco_sla_pct": 99.0,
+      "nivel_risco_sla": "ALTO"
     },
     {
       "trip_id": "TRP20260036",
@@ -1336,7 +1511,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 2.24,
       "backhaul_receita_potencial": 3515.59,
-      "margem_operacional_estimada": 4478.63
+      "margem_operacional_estimada": 4478.63,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 3.0,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260037",
@@ -1370,7 +1550,12 @@
       "backhaul_destino_hub": "CD-CPS-02",
       "backhaul_dist_km": 3.95,
       "backhaul_receita_potencial": 4190.62,
-      "margem_operacional_estimada": 6985.54
+      "margem_operacional_estimada": 6985.54,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 3,
+      "dest_pagerank": 0.1628,
+      "risco_sla_pct": 17.0,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260038",
@@ -1404,7 +1589,12 @@
       "backhaul_destino_hub": null,
       "backhaul_dist_km": 0.0,
       "backhaul_receita_potencial": 0.0,
-      "margem_operacional_estimada": 2892.96
+      "margem_operacional_estimada": 2892.96,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1608,
+      "risco_sla_pct": 39.3,
+      "nivel_risco_sla": "MEDIO"
     },
     {
       "trip_id": "TRP20260039",
@@ -1438,7 +1628,12 @@
       "backhaul_destino_hub": "CD-SP-01",
       "backhaul_dist_km": 1.25,
       "backhaul_receita_potencial": 1936.56,
-      "margem_operacional_estimada": 4250.83
+      "margem_operacional_estimada": 4250.83,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1608,
+      "risco_sla_pct": 4.6,
+      "nivel_risco_sla": "BAIXO"
     },
     {
       "trip_id": "TRP20260040",
@@ -1472,7 +1667,12 @@
       "backhaul_destino_hub": "CD-CWB-04",
       "backhaul_dist_km": 7.56,
       "backhaul_receita_potencial": 2115.03,
-      "margem_operacional_estimada": 5072.38
+      "margem_operacional_estimada": 5072.38,
+      "hub_pagerank": 0.0806,
+      "hub_out_degree": 5,
+      "dest_pagerank": 0.1327,
+      "risco_sla_pct": 31.6,
+      "nivel_risco_sla": "BAIXO"
     }
   ]
 }

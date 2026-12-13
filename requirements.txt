@@ -5,3 +5,5 @@ pydantic
 pyarrow
 google-genai
 google-cloud-bigquery
+networkx
+scikit-learn

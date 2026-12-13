@@ -1,3 +1,4 @@
+from src.processing.gold_predictive_graph import enrich_with_graph_and_ml
 from datetime import datetime, timezone
 import duckdb
 import polars as pl
@@ -145,7 +146,10 @@ def export_frontend_json(dt_str: str = None):
 
     con = duckdb.connect()
     mart_rows = pl.from_arrow(con.sql(f"SELECT * FROM read_parquet('{tmp_mart}')").to_arrow_table()).to_dicts()
-    fact_rows = pl.from_arrow(con.sql(f"SELECT * FROM read_parquet('{tmp_fact}')").to_arrow_table()).to_dicts()
+    df_fact_pl = pl.from_arrow(con.sql(f"SELECT * FROM read_parquet('{tmp_fact}')").to_arrow_table())
+    if "risco_sla_pct" not in df_fact_pl.columns:
+        df_fact_pl = enrich_with_graph_and_ml(df_fact_pl)
+    fact_rows = df_fact_pl.to_dicts()
 
     def clean_records(rows):
         cleaned = []
