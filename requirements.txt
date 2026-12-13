@@ -1,0 +1,7 @@
+boto3
+duckdb
+polars
+pydantic
+pyarrow
+google-genai
+google-cloud-bigquery

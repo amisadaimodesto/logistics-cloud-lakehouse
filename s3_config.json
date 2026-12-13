@@ -1,0 +1,19 @@
+{
+  "identities": [
+    {
+      "name": "admin",
+      "credentials": [
+        {
+          "accessKey": "admin",
+          "secretKey": "password123"
+        }
+      ],
+      "actions": ["Admin", "Read", "List", "Tagging", "Write"]
+    }
+  ],
+  "buckets": [
+    { "name": "bronze" },
+    { "name": "silver" },
+    { "name": "gold" }
+  ]
+}
