@@ -290,6 +290,13 @@
     let mapMesh = null;
     let coastLine = null;
 
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString("pt-BR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
     function latLonToXZ(lat, lon) {
       const centerLat = -24.5;
       const centerLon = -49.0;
@@ -481,8 +488,8 @@
         tower.userData.html = `
           <div class="font-bold text-sky-500 mb-1">${hubId} — ${info.name}</div>
           <div>Viagens: <b>${st.count}</b> | Dwell Médio: <b class="${isCritical ? 'text-rose-500' : 'text-emerald-500'}">${avgDwell.toFixed(1)} min</b></div>
-          <div>Glosa Evitada: <b class="text-amber-500">R$ ${st.glosa.toFixed(2)}</b></div>
-          <div>Backhaul Capturável: <b class="text-sky-500">R$ ${st.backhaul.toFixed(2)}</b></div>
+          <div>Glosa Evitada: <b class="text-amber-500">R$ ${formatBRL(st.glosa)}</b></div>
+          <div>Backhaul Capturável: <b class="text-sky-500">R$ ${formatBRL(st.backhaul)}</b></div>
         `;
         dynamicGroup.add(tower);
         interactiveObjects.push(tower);
@@ -534,8 +541,8 @@
         dot.userData.html = `
           <div class="font-bold theme-heading">${v.trip_id} (${v.hub_id} &rarr; ${v.destino_cidade}/${v.destino_uf})</div>
           <div>OTIF: <b class="${v.otif_atingido ? 'text-emerald-500' : 'text-rose-500'}">${v.otif_atingido ? 'ON_TIME' : 'ATRASADO (' + v.atraso_sla_min + 'm)'}</b> | Doca: <b>${v.dwell_time_total_min} min</b></div>
-          <div>Glosa CT-e: <b>R$ ${Number(v.glosa_valor || 0).toFixed(2)}</b> (${v.status_auditoria})</div>
-          <div>Backhaul: <b>R$ ${Number(v.backhaul_receita_potencial || 0).toFixed(2)}</b> ${v.backhaul_dist_km ? '(' + v.backhaul_dist_km + ' km)' : ''}</div>
+          <div>Glosa CT-e: <b>R$ ${formatBRL(v.glosa_valor)}</b> (${v.status_auditoria})</div>
+          <div>Backhaul: <b>R$ ${formatBRL(v.backhaul_receita_potencial)}</b> ${v.backhaul_dist_km ? '(' + v.backhaul_dist_km + ' km)' : ''}</div>
           ${hasOcc ? `<div class="mt-1 text-purple-500 font-medium">IA Gemini: ${v.categoria_ocorrencia} (${v.responsavel_ocorrencia})</div>` : ''}
         `;
         dynamicGroup.add(dot);
@@ -608,8 +615,8 @@
           <div class="grid grid-cols-2 gap-2 mt-2 text-[11px] theme-muted">
             <div>Viagens: <strong class="theme-heading">${m.total_viagens}</strong></div>
             <div>Gargalos Doca: <strong class="text-rose-500">${m.qtd_gargalos_doca}</strong></div>
-            <div>Backhaul: <strong class="text-sky-500">R$ ${Number(m.receita_backhaul_capturavel).toLocaleString("pt-BR", { minimumFractionDigits: 0 })}</strong></div>
-            <div>Margem: <strong class="text-emerald-500">R$ ${Number(m.margem_total_corredor).toLocaleString("pt-BR", { minimumFractionDigits: 0 })}</strong></div>
+            <div>Backhaul: <strong class="text-sky-500">R$ ${formatBRL(m.receita_backhaul_capturavel)}</strong></div>
+            <div>Margem: <strong class="text-emerald-500">R$ ${formatBRL(m.margem_total_corredor)}</strong></div>
           </div>
         </div>
       `).join("");
@@ -632,10 +639,10 @@
             ${v.dwell_time_total_min} min <span class="text-[10px] theme-subtle">(${v.tipo_carga === 'PALETIZADA' ? 'PAL' : 'BAT'})</span>
           </td>
           <td class="py-2.5 px-3 ${Number(v.glosa_valor) > 0 ? 'text-amber-500 font-semibold' : 'theme-subtle'}">
-            R$ ${Number(v.glosa_valor || 0).toFixed(2)}
+            R$ ${formatBRL(v.glosa_valor)}
           </td>
           <td class="py-2.5 px-3 ${Number(v.backhaul_receita_potencial) > 0 ? 'text-sky-500 font-semibold' : 'theme-subtle'}">
-            R$ ${Number(v.backhaul_receita_potencial || 0).toFixed(2)}
+            R$ ${formatBRL(v.backhaul_receita_potencial)}
           </td>
           <td class="py-2.5 px-3">
             ${hasOcc
